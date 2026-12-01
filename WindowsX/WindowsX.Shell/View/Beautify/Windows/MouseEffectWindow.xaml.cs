@@ -75,6 +75,39 @@ namespace WindowsX.Shell.Windows
                 case MouseEffectType.FollowingDot:
                     cursorEffect = new FollowingDotEffect(settings);
                     break;
+                case MouseEffectType.Fireflies:
+                    cursorEffect = new FirefliesCursorEffect(settings);
+                    break;
+                case MouseEffectType.PixelBlocks:
+                    cursorEffect = new PixelBlocksCursorEffect(settings);
+                    break;
+                case MouseEffectType.Butterflies:
+                    cursorEffect = new ButterfliesCursorEffect(settings);
+                    break;
+                case MouseEffectType.Cloud:
+                    cursorEffect = new CloudCursorEffect(settings);
+                    break;
+                case MouseEffectType.MusicNotes:
+                    cursorEffect = new MusicNotesCursorEffect(settings);
+                    break;
+                case MouseEffectType.BinaryTrail:
+                    cursorEffect = new BinaryTrailCursorEffect(settings);
+                    break;
+                case MouseEffectType.OrbitParticles:
+                    cursorEffect = new OrbitParticlesCursorEffect(settings);
+                    break;
+                case MouseEffectType.StarlightArrow:
+                    cursorEffect = new StarlightArrowCursorEffect(settings);
+                    break;
+                case MouseEffectType.SwordAura:
+                    cursorEffect = new SwordAuraCursorEffect(settings);
+                    break;
+                case MouseEffectType.Drizzle:
+                    cursorEffect = new DrizzleCursorEffect(settings);
+                    break;
+                case MouseEffectType.Flame:
+                    cursorEffect = new FlameCursorEffect(settings);
+                    break;
                 case MouseEffectType.NeonRibbon:
                     cursorEffect = new NeonRibbonCursorEffect(settings);
                     break;
@@ -152,6 +185,17 @@ namespace WindowsX.Shell.Windows
 
             switch(currentEffectType)
             {
+                case MouseEffectType.StarlightArrow:
+                case MouseEffectType.OrbitParticles:
+                case MouseEffectType.SwordAura:
+                case MouseEffectType.Drizzle:
+                case MouseEffectType.Flame:
+                case MouseEffectType.BinaryTrail:
+                case MouseEffectType.MusicNotes:
+                case MouseEffectType.Cloud:
+                case MouseEffectType.Butterflies:
+                case MouseEffectType.PixelBlocks:
+                case MouseEffectType.Fireflies:
                 case MouseEffectType.NeonRibbon:
                 case MouseEffectType.WaterRipple:
                 case MouseEffectType.Stardust:

@@ -47,6 +47,17 @@ namespace WindowsX.Shell.Windows
                 MouseEffectType.HaloRing => "光晕圈设置",
                 MouseEffectType.FollowingAnimal => "跟随小动物设置",
                 MouseEffectType.CottonCandy => "棉花糖粒子设置",
+                MouseEffectType.Fireflies => "萤火虫设置",
+                MouseEffectType.PixelBlocks => "像素方块设置",
+                MouseEffectType.Butterflies => "蝴蝶跟随设置",
+                MouseEffectType.Cloud => "云朵设置",
+                MouseEffectType.MusicNotes => "音符轨迹设置",
+                MouseEffectType.BinaryTrail => "二进制字符光轨设置",
+                MouseEffectType.OrbitParticles => "环绕粒子设置",
+                MouseEffectType.StarlightArrow => "星光箭头设置",
+                MouseEffectType.SwordAura => "剑意设置",
+                MouseEffectType.Drizzle => "斜风细雨设置",
+                MouseEffectType.Flame => "火焰设置",
                 _ => trail ? "轨迹设置" : following ? "跟随设置" : fireworks ? "烟花设置" : "春日柳絮设置"
             };
             var settings = mainConfig.MouseEffectSetting;
@@ -66,9 +77,69 @@ namespace WindowsX.Shell.Windows
                 MouseEffectType.HaloRing => settings.HaloRingOpacity,
                 MouseEffectType.FollowingAnimal => settings.FollowingAnimalOpacity,
                 MouseEffectType.CottonCandy => settings.CottonCandyOpacity,
+                MouseEffectType.Fireflies => settings.FirefliesOpacity,
+                MouseEffectType.PixelBlocks => settings.PixelBlocksOpacity,
+                MouseEffectType.Butterflies => settings.ButterfliesOpacity,
+                MouseEffectType.Cloud => settings.CloudOpacity,
+                MouseEffectType.MusicNotes => settings.MusicNotesOpacity,
+                MouseEffectType.BinaryTrail => settings.BinaryTrailOpacity,
+                MouseEffectType.OrbitParticles => settings.OrbitParticlesOpacity,
+                MouseEffectType.StarlightArrow => settings.StarlightArrowOpacity,
+                MouseEffectType.SwordAura => settings.SwordAuraOpacity,
+                MouseEffectType.Drizzle => settings.DrizzleOpacity,
+                MouseEffectType.Flame => settings.FlameOpacity,
                 _ => fireworks ? settings.FireworksOpacity : settings.WillowCatkinsOpacity
             }) * 100;
             slider_Expansion.Value = settings.FireworksExpansion * 100;
+            panel_Flame.Visibility = effectType == MouseEffectType.Flame ? Visibility.Visible : Visibility.Collapsed;
+            slider_FlameSize.Value = settings.FlameSizeScale * 100;
+            slider_FlameSpeed.Value = settings.FlameSpeed * 100;
+            slider_FlameRadius.Value = settings.FlameRadius;
+            panel_SwordAura.Visibility = effectType == MouseEffectType.SwordAura ? Visibility.Visible : Visibility.Collapsed;
+            slider_SwordAuraSize.Value = settings.SwordAuraSizeScale * 100;
+            text_SwordAuraColor1.Text = settings.SwordAuraColor1;
+            text_SwordAuraColor2.Text = settings.SwordAuraColor2;
+            text_SwordAuraColor3.Text = settings.SwordAuraColor3;
+            panel_StarlightArrowColor.Visibility = effectType == MouseEffectType.StarlightArrow ? Visibility.Visible : Visibility.Collapsed;
+            text_StarlightArrowColor.Text = settings.StarlightArrowColor;
+            panel_OrbitParticles.Visibility = effectType == MouseEffectType.OrbitParticles ? Visibility.Visible : Visibility.Collapsed;
+            slider_OrbitParticlesLayers.Value = settings.OrbitParticlesLayers;
+            slider_OrbitParticlesRadius.Value = settings.OrbitParticlesRadius;
+            slider_OrbitParticlesSpeed.Value = settings.OrbitParticlesSpeed * 100;
+            text_OrbitParticlesColor1.Text = settings.OrbitParticlesColor1;
+            text_OrbitParticlesColor2.Text = settings.OrbitParticlesColor2;
+            text_OrbitParticlesColor3.Text = settings.OrbitParticlesColor3;
+            panel_BinaryTrail.Visibility = effectType == MouseEffectType.BinaryTrail ? Visibility.Visible : Visibility.Collapsed;
+            check_BinaryTrailDefaultColors.IsChecked = settings.BinaryTrailUseDefaultColors;
+            text_BinaryTrailColor.Text = settings.BinaryTrailColor;
+            slider_BinaryTrailSize.Value = settings.BinaryTrailSizeScale * 100;
+            combo_BinaryTrailFont.SelectedValue = settings.BinaryTrailFontFamily;
+            panel_Cloud.Visibility = effectType == MouseEffectType.Cloud ? Visibility.Visible : Visibility.Collapsed;
+            slider_CloudSize.Value = settings.CloudSizeScale * 100;
+            combo_CloudPosition.SelectedValue = settings.CloudPosition;
+            slider_CloudHorizontalOffset.Value = settings.CloudHorizontalOffset;
+            slider_CloudVerticalOffset.Value = settings.CloudVerticalOffset;
+            slider_PixelBlocksSize.Value = settings.PixelBlocksSizeScale * 100;
+            panel_PixelBlocksSize.Visibility = effectType == MouseEffectType.PixelBlocks ? Visibility.Visible : Visibility.Collapsed;
+            slider_FirefliesFollowSpeed.Value = settings.FirefliesFollowSpeed * 100;
+            panel_FirefliesFollowSpeed.Visibility = effectType == MouseEffectType.Fireflies ? Visibility.Visible : Visibility.Collapsed;
+            slider_CottonCandySize.Value = settings.CottonCandySizeScale * 100;
+            slider_ColorfulMistSize.Value = settings.ColorfulMistSizeScale * 100;
+            panel_ColorfulMistSize.Visibility = effectType == MouseEffectType.ColorfulMist ? Visibility.Visible : Visibility.Collapsed;
+            panel_CottonCandySize.Visibility = effectType == MouseEffectType.CottonCandy ? Visibility.Visible : Visibility.Collapsed;
+            slider_FollowingAnimalSize.Value = settings.FollowingAnimalSizeScale * 100;
+            panel_FollowingAnimalSize.Visibility = effectType == MouseEffectType.FollowingAnimal ? Visibility.Visible : Visibility.Collapsed;
+            slider_IconRainSize.Value = settings.IconRainSizeScale * 100;
+            panel_IconRainSize.Visibility = effectType == MouseEffectType.IconRain ? Visibility.Visible : Visibility.Collapsed;
+            slider_FallingLeavesSize.Value = settings.FallingLeavesSizeScale * 100;
+            panel_FallingLeavesSize.Visibility = effectType == MouseEffectType.FallingLeaves ? Visibility.Visible : Visibility.Collapsed;
+            slider_FallingPetalsSize.Value = settings.FallingPetalsSizeScale * 100;
+            combo_FallingPetalsColor.SelectedValue = settings.FallingPetalsColor;
+            panel_FallingPetals.Visibility = effectType == MouseEffectType.FallingPetals ? Visibility.Visible : Visibility.Collapsed;
+            slider_WaterRippleSize.Value = settings.WaterRippleSizeScale * 100;
+            slider_WaterRippleFrequency.Value = settings.WaterRippleFrequency;
+            text_WaterRippleColor.Text = settings.WaterRippleColor;
+            panel_WaterRipple.Visibility = effectType == MouseEffectType.WaterRipple ? Visibility.Visible : Visibility.Collapsed;
             text_CatkinsColor.Text = settings.WillowCatkinsColor;
             slider_CatkinsSize.Value = settings.WillowCatkinsSizeScale * 100;
             panel_Catkins.Visibility = catkins ? Visibility.Visible : Visibility.Collapsed;
@@ -110,6 +181,11 @@ namespace WindowsX.Shell.Windows
             text_NeonRibbonColor2.Text = settings.NeonRibbonColor2;
             text_NeonRibbonColor3.Text = settings.NeonRibbonColor3;
             isInitialized = true;
+            UpdateSwordAuraColors();
+            UpdateStarlightArrowColor();
+            UpdateOrbitParticlesColors();
+            UpdateBinaryTrailColor();
+            UpdateWaterRipplePreview();
             UpdateCatkinsPreview();
             UpdateFollowingPreview();
             UpdateTrailPreview();
@@ -117,6 +193,104 @@ namespace WindowsX.Shell.Windows
             UpdateNeonRibbonPreview();
             UpdateHaloRingPreview();
             UpdateFivePointedStarsPreview();
+        }
+
+        private bool HasValidSwordAuraColors()
+        {
+            return MouseEffectSetting.IsValidColor(text_SwordAuraColor1.Text)
+                && MouseEffectSetting.IsValidColor(text_SwordAuraColor2.Text)
+                && MouseEffectSetting.IsValidColor(text_SwordAuraColor3.Text);
+        }
+
+        private void SwordAuraColor_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            UpdateSwordAuraColors();
+        }
+
+        private void UpdateSwordAuraColors()
+        {
+            if (!isInitialized || effectType != MouseEffectType.SwordAura) return;
+            var valid = HasValidSwordAuraColors();
+            text_SwordAuraColorError.Visibility = valid ? Visibility.Collapsed : Visibility.Visible;
+            btn_Save.IsEnabled = valid;
+            UpdateColorSwatch(preview_SwordAuraColor1, text_SwordAuraColor1.Text);
+            UpdateColorSwatch(preview_SwordAuraColor2, text_SwordAuraColor2.Text);
+            UpdateColorSwatch(preview_SwordAuraColor3, text_SwordAuraColor3.Text);
+        }
+
+        private void StarlightArrowColor_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            UpdateStarlightArrowColor();
+        }
+
+        private void UpdateStarlightArrowColor()
+        {
+            if (!isInitialized || effectType != MouseEffectType.StarlightArrow) return;
+            var valid = MouseEffectSetting.IsValidColor(text_StarlightArrowColor.Text);
+            text_StarlightArrowColorError.Visibility = valid ? Visibility.Collapsed : Visibility.Visible;
+            btn_Save.IsEnabled = valid;
+            UpdateColorSwatch(preview_StarlightArrowColor, text_StarlightArrowColor.Text);
+        }
+
+        private bool HasValidOrbitParticlesColors()
+        {
+            return MouseEffectSetting.IsValidColor(text_OrbitParticlesColor1.Text)
+                && MouseEffectSetting.IsValidColor(text_OrbitParticlesColor2.Text)
+                && MouseEffectSetting.IsValidColor(text_OrbitParticlesColor3.Text);
+        }
+
+        private void OrbitParticlesColor_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            UpdateOrbitParticlesColors();
+        }
+
+        private void UpdateOrbitParticlesColors()
+        {
+            if (!isInitialized || effectType != MouseEffectType.OrbitParticles) return;
+            var valid = HasValidOrbitParticlesColors();
+            text_OrbitParticlesColorError.Visibility = valid ? Visibility.Collapsed : Visibility.Visible;
+            btn_Save.IsEnabled = valid;
+            UpdateColorSwatch(preview_OrbitParticlesColor1, text_OrbitParticlesColor1.Text);
+            UpdateColorSwatch(preview_OrbitParticlesColor2, text_OrbitParticlesColor2.Text);
+            UpdateColorSwatch(preview_OrbitParticlesColor3, text_OrbitParticlesColor3.Text);
+        }
+
+        private void BinaryTrailColor_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            UpdateBinaryTrailColor();
+        }
+
+        private void BinaryTrailColorMode_Changed(object sender, RoutedEventArgs e)
+        {
+            UpdateBinaryTrailColor();
+        }
+
+        private void UpdateBinaryTrailColor()
+        {
+            if (!isInitialized || effectType != MouseEffectType.BinaryTrail) return;
+            var useDefault = check_BinaryTrailDefaultColors.IsChecked == true;
+            var valid = useDefault || MouseEffectSetting.IsValidColor(text_BinaryTrailColor.Text);
+            text_BinaryTrailColor.IsEnabled = !useDefault;
+            preview_BinaryTrailColor.Opacity = useDefault ? 0.4 : 1;
+            text_BinaryTrailColorError.Visibility = valid ? Visibility.Collapsed : Visibility.Visible;
+            btn_Save.IsEnabled = valid;
+            UpdateColorSwatch(preview_BinaryTrailColor, text_BinaryTrailColor.Text);
+        }
+
+        private void WaterRippleColor_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            UpdateWaterRipplePreview();
+        }
+
+        private void UpdateWaterRipplePreview()
+        {
+            if (!isInitialized || effectType != MouseEffectType.WaterRipple)
+                return;
+
+            var valid = MouseEffectSetting.IsValidColor(text_WaterRippleColor.Text);
+            text_WaterRippleColorError.Visibility = valid ? Visibility.Collapsed : Visibility.Visible;
+            btn_Save.IsEnabled = valid;
+            UpdateColorSwatch(preview_WaterRippleColor, text_WaterRippleColor.Text);
         }
 
         private void FivePointedStarsColor_TextChanged(object sender, TextChangedEventArgs e)
@@ -342,6 +516,69 @@ namespace WindowsX.Shell.Windows
 
             slider_Opacity.Value = 100;
             slider_Expansion.Value = 100;
+            if (effectType == MouseEffectType.Flame)
+            {
+                slider_FlameSize.Value = MouseEffectSetting.DefaultFlameSizeScale * 100;
+                slider_FlameSpeed.Value = MouseEffectSetting.DefaultFlameSpeed * 100;
+                slider_FlameRadius.Value = MouseEffectSetting.DefaultFlameRadius;
+            }
+            if (effectType == MouseEffectType.SwordAura)
+            {
+                slider_SwordAuraSize.Value = MouseEffectSetting.DefaultSwordAuraSizeScale * 100;
+                text_SwordAuraColor1.Text = MouseEffectSetting.DefaultSwordAuraColor1;
+                text_SwordAuraColor2.Text = MouseEffectSetting.DefaultSwordAuraColor2;
+                text_SwordAuraColor3.Text = MouseEffectSetting.DefaultSwordAuraColor3;
+            }
+            if (effectType == MouseEffectType.ColorfulMist)
+                slider_ColorfulMistSize.Value = MouseEffectSetting.DefaultColorfulMistSizeScale * 100;
+            if (effectType == MouseEffectType.StarlightArrow)
+                text_StarlightArrowColor.Text = MouseEffectSetting.DefaultStarlightArrowColor;
+            if (effectType == MouseEffectType.OrbitParticles)
+            {
+                slider_OrbitParticlesLayers.Value = MouseEffectSetting.DefaultOrbitParticlesLayers;
+                slider_OrbitParticlesRadius.Value = MouseEffectSetting.DefaultOrbitParticlesRadius;
+                slider_OrbitParticlesSpeed.Value = MouseEffectSetting.DefaultOrbitParticlesSpeed * 100;
+                text_OrbitParticlesColor1.Text = MouseEffectSetting.DefaultOrbitParticlesColor1;
+                text_OrbitParticlesColor2.Text = MouseEffectSetting.DefaultOrbitParticlesColor2;
+                text_OrbitParticlesColor3.Text = MouseEffectSetting.DefaultOrbitParticlesColor3;
+            }
+            if (effectType == MouseEffectType.BinaryTrail)
+            {
+                check_BinaryTrailDefaultColors.IsChecked = true;
+                text_BinaryTrailColor.Text = MouseEffectSetting.DefaultBinaryTrailColor;
+                slider_BinaryTrailSize.Value = MouseEffectSetting.DefaultBinaryTrailSizeScale * 100;
+                combo_BinaryTrailFont.SelectedValue = MouseEffectSetting.DefaultBinaryTrailFontFamily;
+            }
+            if (effectType == MouseEffectType.Cloud)
+            {
+                slider_CloudSize.Value = MouseEffectSetting.DefaultCloudSizeScale * 100;
+                combo_CloudPosition.SelectedValue = MouseEffectSetting.DefaultCloudPosition;
+                slider_CloudHorizontalOffset.Value = MouseEffectSetting.DefaultCloudHorizontalOffset;
+                slider_CloudVerticalOffset.Value = MouseEffectSetting.DefaultCloudVerticalOffset;
+            }
+            if (effectType == MouseEffectType.PixelBlocks)
+                slider_PixelBlocksSize.Value = MouseEffectSetting.DefaultPixelBlocksSizeScale * 100;
+            if (effectType == MouseEffectType.Fireflies)
+                slider_FirefliesFollowSpeed.Value = MouseEffectSetting.DefaultFirefliesFollowSpeed * 100;
+            if (effectType == MouseEffectType.CottonCandy)
+                slider_CottonCandySize.Value = MouseEffectSetting.DefaultCottonCandySizeScale * 100;
+            if (effectType == MouseEffectType.FollowingAnimal)
+                slider_FollowingAnimalSize.Value = MouseEffectSetting.DefaultFollowingAnimalSizeScale * 100;
+            if (effectType == MouseEffectType.IconRain)
+                slider_IconRainSize.Value = MouseEffectSetting.DefaultIconRainSizeScale * 100;
+            if (effectType == MouseEffectType.FallingLeaves)
+                slider_FallingLeavesSize.Value = MouseEffectSetting.DefaultFallingLeavesSizeScale * 100;
+            if (effectType == MouseEffectType.FallingPetals)
+            {
+                slider_FallingPetalsSize.Value = MouseEffectSetting.DefaultFallingPetalsSizeScale * 100;
+                combo_FallingPetalsColor.SelectedValue = MouseEffectSetting.DefaultFallingPetalsColor;
+            }
+            if (effectType == MouseEffectType.WaterRipple)
+            {
+                slider_WaterRippleSize.Value = MouseEffectSetting.DefaultWaterRippleSizeScale * 100;
+                slider_WaterRippleFrequency.Value = MouseEffectSetting.DefaultWaterRippleFrequency;
+                text_WaterRippleColor.Text = MouseEffectSetting.DefaultWaterRippleColor;
+            }
             if (catkins)
             {
                 text_CatkinsColor.Text = MouseEffectSetting.DefaultWillowCatkinsColor;
@@ -381,6 +618,41 @@ namespace WindowsX.Shell.Windows
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
+            if (effectType == MouseEffectType.SwordAura && !HasValidSwordAuraColors())
+            {
+                UpdateSwordAuraColors();
+                if (!MouseEffectSetting.IsValidColor(text_SwordAuraColor1.Text)) text_SwordAuraColor1.Focus();
+                else if (!MouseEffectSetting.IsValidColor(text_SwordAuraColor2.Text)) text_SwordAuraColor2.Focus();
+                else text_SwordAuraColor3.Focus();
+                return;
+            }
+            if (effectType == MouseEffectType.StarlightArrow && !MouseEffectSetting.IsValidColor(text_StarlightArrowColor.Text))
+            {
+                UpdateStarlightArrowColor();
+                text_StarlightArrowColor.Focus();
+                return;
+            }
+            if (effectType == MouseEffectType.OrbitParticles && !HasValidOrbitParticlesColors())
+            {
+                UpdateOrbitParticlesColors();
+                if (!MouseEffectSetting.IsValidColor(text_OrbitParticlesColor1.Text)) text_OrbitParticlesColor1.Focus();
+                else if (!MouseEffectSetting.IsValidColor(text_OrbitParticlesColor2.Text)) text_OrbitParticlesColor2.Focus();
+                else text_OrbitParticlesColor3.Focus();
+                return;
+            }
+            if (effectType == MouseEffectType.BinaryTrail && check_BinaryTrailDefaultColors.IsChecked != true
+                && !MouseEffectSetting.IsValidColor(text_BinaryTrailColor.Text))
+            {
+                UpdateBinaryTrailColor();
+                text_BinaryTrailColor.Focus();
+                return;
+            }
+            if (effectType == MouseEffectType.WaterRipple && !MouseEffectSetting.IsValidColor(text_WaterRippleColor.Text))
+            {
+                UpdateWaterRipplePreview();
+                text_WaterRippleColor.Focus();
+                return;
+            }
             if (effectType == MouseEffectType.FivePointedStars && check_FivePointedStarsRandomColors.IsChecked != true
                 && !MouseEffectSetting.IsValidColor(text_FivePointedStarsColor.Text))
             {
@@ -447,12 +719,20 @@ namespace WindowsX.Shell.Windows
             var previousInkFluidOpacity = settings.InkFluidOpacity;
             var previousNeonRibbonOpacity = settings.NeonRibbonOpacity;
             var previousWaterRippleOpacity = settings.WaterRippleOpacity;
+            var previousWaterRippleSize = settings.WaterRippleSizeScale;
+            var previousWaterRippleFrequency = settings.WaterRippleFrequency;
+            var previousWaterRippleColor = settings.WaterRippleColor;
             var previousStardustOpacity = settings.StardustOpacity;
             var previousFallingPetalsOpacity = settings.FallingPetalsOpacity;
+            var previousFallingPetalsSize = settings.FallingPetalsSizeScale;
+            var previousFallingPetalsColor = settings.FallingPetalsColor;
             var previousColorfulMistOpacity = settings.ColorfulMistOpacity;
+            var previousColorfulMistSize = settings.ColorfulMistSizeScale;
             var previousFireworksTrailOpacity = settings.FireworksTrailOpacity;
             var previousFallingLeavesOpacity = settings.FallingLeavesOpacity;
+            var previousFallingLeavesSize = settings.FallingLeavesSizeScale;
             var previousIconRainOpacity = settings.IconRainOpacity;
+            var previousIconRainSize = settings.IconRainSizeScale;
             var previousHaloRingOpacity = settings.HaloRingOpacity;
             var previousHaloRingSize = settings.HaloRingSizeScale;
             var previousHaloRingFrequency = settings.HaloRingBreathingFrequency;
@@ -460,7 +740,44 @@ namespace WindowsX.Shell.Windows
             var previousHaloRingColor2 = settings.HaloRingColor2;
             var previousHaloRingColor3 = settings.HaloRingColor3;
             var previousFollowingAnimalOpacity = settings.FollowingAnimalOpacity;
+            var previousFollowingAnimalSize = settings.FollowingAnimalSizeScale;
             var previousCottonCandyOpacity = settings.CottonCandyOpacity;
+            var previousFirefliesOpacity = settings.FirefliesOpacity;
+            var previousFirefliesFollowSpeed = settings.FirefliesFollowSpeed;
+            var previousPixelBlocksOpacity = settings.PixelBlocksOpacity;
+            var previousButterfliesOpacity = settings.ButterfliesOpacity;
+            var previousCloudOpacity = settings.CloudOpacity;
+            var previousMusicNotesOpacity = settings.MusicNotesOpacity;
+            var previousBinaryTrailOpacity = settings.BinaryTrailOpacity;
+            var previousOrbitParticlesOpacity = settings.OrbitParticlesOpacity;
+            var previousStarlightArrowOpacity = settings.StarlightArrowOpacity;
+            var previousSwordAuraOpacity = settings.SwordAuraOpacity;
+            var previousDrizzleOpacity = settings.DrizzleOpacity;
+            var previousFlameOpacity = settings.FlameOpacity;
+            var previousFlameSize = settings.FlameSizeScale;
+            var previousFlameSpeed = settings.FlameSpeed;
+            var previousFlameRadius = settings.FlameRadius;
+            var previousSwordAuraSize = settings.SwordAuraSizeScale;
+            var previousSwordAuraColor1 = settings.SwordAuraColor1;
+            var previousSwordAuraColor2 = settings.SwordAuraColor2;
+            var previousSwordAuraColor3 = settings.SwordAuraColor3;
+            var previousStarlightArrowColor = settings.StarlightArrowColor;
+            var previousOrbitParticlesLayers = settings.OrbitParticlesLayers;
+            var previousOrbitParticlesRadius = settings.OrbitParticlesRadius;
+            var previousOrbitParticlesSpeed = settings.OrbitParticlesSpeed;
+            var previousOrbitParticlesColor1 = settings.OrbitParticlesColor1;
+            var previousOrbitParticlesColor2 = settings.OrbitParticlesColor2;
+            var previousOrbitParticlesColor3 = settings.OrbitParticlesColor3;
+            var previousBinaryTrailDefaultColors = settings.BinaryTrailUseDefaultColors;
+            var previousBinaryTrailColor = settings.BinaryTrailColor;
+            var previousBinaryTrailSize = settings.BinaryTrailSizeScale;
+            var previousBinaryTrailFont = settings.BinaryTrailFontFamily;
+            var previousCloudSize = settings.CloudSizeScale;
+            var previousCloudPosition = settings.CloudPosition;
+            var previousCloudHorizontalOffset = settings.CloudHorizontalOffset;
+            var previousCloudVerticalOffset = settings.CloudVerticalOffset;
+            var previousPixelBlocksSize = settings.PixelBlocksSizeScale;
+            var previousCottonCandySize = settings.CottonCandySizeScale;
             var previousStardustSizeScale = settings.StardustSizeScale;
             var previousNeonRibbonColor1 = settings.NeonRibbonColor1;
             var previousNeonRibbonColor2 = settings.NeonRibbonColor2;
@@ -521,6 +838,9 @@ namespace WindowsX.Shell.Windows
             else if (effectType == MouseEffectType.WaterRipple)
             {
                 settings.WaterRippleOpacity = slider_Opacity.Value / 100;
+                settings.WaterRippleSizeScale = slider_WaterRippleSize.Value / 100;
+                settings.WaterRippleFrequency = slider_WaterRippleFrequency.Value;
+                settings.WaterRippleColor = text_WaterRippleColor.Text;
             }
             else if (effectType == MouseEffectType.Stardust)
             {
@@ -537,10 +857,13 @@ namespace WindowsX.Shell.Windows
             else if (effectType == MouseEffectType.FallingPetals)
             {
                 settings.FallingPetalsOpacity = slider_Opacity.Value / 100;
+                settings.FallingPetalsSizeScale = slider_FallingPetalsSize.Value / 100;
+                settings.FallingPetalsColor = combo_FallingPetalsColor.SelectedValue as string;
             }
             else if (effectType == MouseEffectType.ColorfulMist)
             {
                 settings.ColorfulMistOpacity = slider_Opacity.Value / 100;
+                settings.ColorfulMistSizeScale = slider_ColorfulMistSize.Value / 100;
             }
             else if (effectType == MouseEffectType.FireworksTrail)
             {
@@ -549,10 +872,12 @@ namespace WindowsX.Shell.Windows
             else if (effectType == MouseEffectType.FallingLeaves)
             {
                 settings.FallingLeavesOpacity = slider_Opacity.Value / 100;
+                settings.FallingLeavesSizeScale = slider_FallingLeavesSize.Value / 100;
             }
             else if (effectType == MouseEffectType.IconRain)
             {
                 settings.IconRainOpacity = slider_Opacity.Value / 100;
+                settings.IconRainSizeScale = slider_IconRainSize.Value / 100;
             }
             else if (effectType == MouseEffectType.HaloRing)
             {
@@ -566,10 +891,81 @@ namespace WindowsX.Shell.Windows
             else if (effectType == MouseEffectType.FollowingAnimal)
             {
                 settings.FollowingAnimalOpacity = slider_Opacity.Value / 100;
+                settings.FollowingAnimalSizeScale = slider_FollowingAnimalSize.Value / 100;
+            }
+            else if (effectType == MouseEffectType.Fireflies)
+            {
+                settings.FirefliesOpacity = slider_Opacity.Value / 100;
+                settings.FirefliesFollowSpeed = slider_FirefliesFollowSpeed.Value / 100;
+            }
+            else if (effectType == MouseEffectType.PixelBlocks)
+            {
+                settings.PixelBlocksOpacity = slider_Opacity.Value / 100;
+                settings.PixelBlocksSizeScale = slider_PixelBlocksSize.Value / 100;
+            }
+            else if (effectType == MouseEffectType.Butterflies)
+            {
+                settings.ButterfliesOpacity = slider_Opacity.Value / 100;
+            }
+            else if (effectType == MouseEffectType.MusicNotes)
+            {
+                settings.MusicNotesOpacity = slider_Opacity.Value / 100;
+            }
+            else if (effectType == MouseEffectType.Drizzle)
+            {
+                settings.DrizzleOpacity = slider_Opacity.Value / 100;
+            }
+            else if (effectType == MouseEffectType.Flame)
+            {
+                settings.FlameOpacity = slider_Opacity.Value / 100;
+                settings.FlameSizeScale = slider_FlameSize.Value / 100;
+                settings.FlameSpeed = slider_FlameSpeed.Value / 100;
+                settings.FlameRadius = slider_FlameRadius.Value;
+            }
+            else if (effectType == MouseEffectType.SwordAura)
+            {
+                settings.SwordAuraOpacity = slider_Opacity.Value / 100;
+                settings.SwordAuraSizeScale = slider_SwordAuraSize.Value / 100;
+                settings.SwordAuraColor1 = text_SwordAuraColor1.Text;
+                settings.SwordAuraColor2 = text_SwordAuraColor2.Text;
+                settings.SwordAuraColor3 = text_SwordAuraColor3.Text;
+            }
+            else if (effectType == MouseEffectType.StarlightArrow)
+            {
+                settings.StarlightArrowOpacity = slider_Opacity.Value / 100;
+                settings.StarlightArrowColor = text_StarlightArrowColor.Text;
+            }
+            else if (effectType == MouseEffectType.OrbitParticles)
+            {
+                settings.OrbitParticlesOpacity = slider_Opacity.Value / 100;
+                settings.OrbitParticlesLayers = (int)slider_OrbitParticlesLayers.Value;
+                settings.OrbitParticlesRadius = slider_OrbitParticlesRadius.Value;
+                settings.OrbitParticlesSpeed = slider_OrbitParticlesSpeed.Value / 100;
+                settings.OrbitParticlesColor1 = text_OrbitParticlesColor1.Text;
+                settings.OrbitParticlesColor2 = text_OrbitParticlesColor2.Text;
+                settings.OrbitParticlesColor3 = text_OrbitParticlesColor3.Text;
+            }
+            else if (effectType == MouseEffectType.BinaryTrail)
+            {
+                settings.BinaryTrailOpacity = slider_Opacity.Value / 100;
+                settings.BinaryTrailUseDefaultColors = check_BinaryTrailDefaultColors.IsChecked == true;
+                if (MouseEffectSetting.IsValidColor(text_BinaryTrailColor.Text))
+                    settings.BinaryTrailColor = text_BinaryTrailColor.Text;
+                settings.BinaryTrailSizeScale = slider_BinaryTrailSize.Value / 100;
+                settings.BinaryTrailFontFamily = combo_BinaryTrailFont.SelectedValue as string;
+            }
+            else if (effectType == MouseEffectType.Cloud)
+            {
+                settings.CloudOpacity = slider_Opacity.Value / 100;
+                settings.CloudSizeScale = slider_CloudSize.Value / 100;
+                settings.CloudPosition = combo_CloudPosition.SelectedValue as string;
+                settings.CloudHorizontalOffset = slider_CloudHorizontalOffset.Value;
+                settings.CloudVerticalOffset = slider_CloudVerticalOffset.Value;
             }
             else if (effectType == MouseEffectType.CottonCandy)
             {
                 settings.CottonCandyOpacity = slider_Opacity.Value / 100;
+                settings.CottonCandySizeScale = slider_CottonCandySize.Value / 100;
             }
             else
             {
@@ -603,12 +999,20 @@ namespace WindowsX.Shell.Windows
                 settings.InkFluidOpacity = previousInkFluidOpacity;
                 settings.NeonRibbonOpacity = previousNeonRibbonOpacity;
                 settings.WaterRippleOpacity = previousWaterRippleOpacity;
+                settings.WaterRippleSizeScale = previousWaterRippleSize;
+                settings.WaterRippleFrequency = previousWaterRippleFrequency;
+                settings.WaterRippleColor = previousWaterRippleColor;
                 settings.StardustOpacity = previousStardustOpacity;
                 settings.FallingPetalsOpacity = previousFallingPetalsOpacity;
+                settings.FallingPetalsSizeScale = previousFallingPetalsSize;
+                settings.FallingPetalsColor = previousFallingPetalsColor;
                 settings.ColorfulMistOpacity = previousColorfulMistOpacity;
+                settings.ColorfulMistSizeScale = previousColorfulMistSize;
                 settings.FireworksTrailOpacity = previousFireworksTrailOpacity;
                 settings.FallingLeavesOpacity = previousFallingLeavesOpacity;
+                settings.FallingLeavesSizeScale = previousFallingLeavesSize;
                 settings.IconRainOpacity = previousIconRainOpacity;
+                settings.IconRainSizeScale = previousIconRainSize;
                 settings.HaloRingOpacity = previousHaloRingOpacity;
                 settings.HaloRingSizeScale = previousHaloRingSize;
                 settings.HaloRingBreathingFrequency = previousHaloRingFrequency;
@@ -616,7 +1020,44 @@ namespace WindowsX.Shell.Windows
                 settings.HaloRingColor2 = previousHaloRingColor2;
                 settings.HaloRingColor3 = previousHaloRingColor3;
                 settings.FollowingAnimalOpacity = previousFollowingAnimalOpacity;
+                settings.FollowingAnimalSizeScale = previousFollowingAnimalSize;
                 settings.CottonCandyOpacity = previousCottonCandyOpacity;
+                settings.FirefliesOpacity = previousFirefliesOpacity;
+                settings.FirefliesFollowSpeed = previousFirefliesFollowSpeed;
+                settings.PixelBlocksOpacity = previousPixelBlocksOpacity;
+                settings.ButterfliesOpacity = previousButterfliesOpacity;
+                settings.CloudOpacity = previousCloudOpacity;
+                settings.MusicNotesOpacity = previousMusicNotesOpacity;
+                settings.BinaryTrailOpacity = previousBinaryTrailOpacity;
+                settings.OrbitParticlesOpacity = previousOrbitParticlesOpacity;
+                settings.StarlightArrowOpacity = previousStarlightArrowOpacity;
+                settings.SwordAuraOpacity = previousSwordAuraOpacity;
+                settings.DrizzleOpacity = previousDrizzleOpacity;
+                settings.FlameOpacity = previousFlameOpacity;
+                settings.FlameSizeScale = previousFlameSize;
+                settings.FlameSpeed = previousFlameSpeed;
+                settings.FlameRadius = previousFlameRadius;
+                settings.SwordAuraSizeScale = previousSwordAuraSize;
+                settings.SwordAuraColor1 = previousSwordAuraColor1;
+                settings.SwordAuraColor2 = previousSwordAuraColor2;
+                settings.SwordAuraColor3 = previousSwordAuraColor3;
+                settings.StarlightArrowColor = previousStarlightArrowColor;
+                settings.OrbitParticlesLayers = previousOrbitParticlesLayers;
+                settings.OrbitParticlesRadius = previousOrbitParticlesRadius;
+                settings.OrbitParticlesSpeed = previousOrbitParticlesSpeed;
+                settings.OrbitParticlesColor1 = previousOrbitParticlesColor1;
+                settings.OrbitParticlesColor2 = previousOrbitParticlesColor2;
+                settings.OrbitParticlesColor3 = previousOrbitParticlesColor3;
+                settings.BinaryTrailUseDefaultColors = previousBinaryTrailDefaultColors;
+                settings.BinaryTrailColor = previousBinaryTrailColor;
+                settings.BinaryTrailSizeScale = previousBinaryTrailSize;
+                settings.BinaryTrailFontFamily = previousBinaryTrailFont;
+                settings.CloudSizeScale = previousCloudSize;
+                settings.CloudPosition = previousCloudPosition;
+                settings.CloudHorizontalOffset = previousCloudHorizontalOffset;
+                settings.CloudVerticalOffset = previousCloudVerticalOffset;
+                settings.PixelBlocksSizeScale = previousPixelBlocksSize;
+                settings.CottonCandySizeScale = previousCottonCandySize;
                 settings.StardustSizeScale = previousStardustSizeScale;
                 settings.NeonRibbonColor1 = previousNeonRibbonColor1;
                 settings.NeonRibbonColor2 = previousNeonRibbonColor2;
