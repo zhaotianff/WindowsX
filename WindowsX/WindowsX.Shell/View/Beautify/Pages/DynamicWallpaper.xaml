@@ -4,6 +4,7 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:WindowsX.Shell.Pages"
+      xmlns:controls="clr-namespace:WindowsX.Shell.Controls"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800" Loaded="Page_Loaded"
       Title="DynamicWallpaper">
@@ -65,11 +66,25 @@
                     <RowDefinition Height="26.4"/>
                 </Grid.RowDefinitions>
 
-                <TabControl Style="{StaticResource TabControlStyle}">
+                <controls:PanelSwitcher>
                     <Grid>
-                       
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition Height="50"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="3*"/>
+                                <ColumnDefinition Width="2*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Image x:Name="img_TV"></Image>
+                        </Grid>
+
+                        <Button Content="启用" Grid.Row="1" Style="{StaticResource ButtonStyle}" Width="98" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center"></Button>
                     </Grid>
-                </TabControl>
+                </controls:PanelSwitcher>
             </Grid>
         </TabItem>
     </TabControl>

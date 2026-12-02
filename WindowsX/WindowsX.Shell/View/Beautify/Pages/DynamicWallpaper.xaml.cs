@@ -21,6 +21,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 
 using static WindowsX.IO.Commands.DynamicWallpaperCommands;
+using WindowsX.Shell.Util;
 
 namespace WindowsX.Shell.Pages
 {
@@ -39,6 +40,7 @@ namespace WindowsX.Shell.Pages
         {
             InitializeComponent();
             InitializeConfig();
+            LoadInteractiveWallpaper();
         }
 
         private void InitializeConfig()
@@ -284,6 +286,19 @@ namespace WindowsX.Shell.Pages
                 var path = config.WallpaperList[config.Wallpaperindex].Path;
                 SetDynamicWallpaper(path, false);
             }, new System.Threading.CancellationToken(), TaskCreationOptions.None, TaskScheduler.FromCurrentSynchronizationContext());
+        }
+        #endregion
+
+        #region Interactive Wallpaper
+        private void LoadInteractiveWallpaper()
+        {
+            LoadTVWallpaper();
+        }
+
+        private void LoadTVWallpaper()
+        {
+            var decompressedBuffer = CompressHelper.Decompress(Properties.Resources.TV);
+            this.img_TV.Source = ImageHelper.GetBitmapImageFromBuffer(decompressedBuffer);
         }
         #endregion
     }

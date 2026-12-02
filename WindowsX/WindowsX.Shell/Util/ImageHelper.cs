@@ -23,6 +23,19 @@ namespace WindowsX.Shell.Util
             return InternalGetBitmapImage(path, UriKind.Relative);
         }
 
+        public static BitmapImage GetBitmapImageFromBuffer(byte[] buffer)
+        {
+            using(MemoryStream ms = new MemoryStream(buffer))
+            {
+                BitmapImage bi = new BitmapImage();
+                bi.BeginInit();
+                bi.StreamSource = ms;
+                bi.CacheOption = BitmapCacheOption.OnLoad;
+                bi.EndInit();
+                return bi;
+            }
+        }
+
         private static BitmapImage InternalGetBitmapImage(string path,UriKind uriKind,bool useStream = false)
         {
             if (string.IsNullOrEmpty(path))
