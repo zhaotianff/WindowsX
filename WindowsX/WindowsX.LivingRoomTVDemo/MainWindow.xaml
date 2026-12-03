@@ -1,0 +1,26 @@
+﻿<Window x:Class="WpfApp4.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp4"
+        mc:Ignorable="d"
+        Title="一天的时光" Height="720" Width="1200"
+        MinHeight="360" MinWidth="640"
+        Loaded="Window_Loaded" Closed="Window_Closed">
+    <Grid Background="Black" ClipToBounds="True">
+        <Image x:Name="PreviousImage" Stretch="Uniform" />
+        <Image x:Name="CurrentImage" Stretch="Uniform" />
+        <Border HorizontalAlignment="Left" VerticalAlignment="Top"
+                Margin="24" Padding="20,14" CornerRadius="12" Background="#99000000">
+            <StackPanel>
+                <TextBlock x:Name="TimeText" Text="--:--" Foreground="White"
+                           FontSize="36" FontWeight="SemiBold" />
+                <TextBlock x:Name="PeriodText" Foreground="White"
+                           FontSize="18" Margin="0,4,0,0" />
+                <TextBlock Text="本地时间 · 24 小时制" Foreground="#FFCCCCCC"
+                           FontSize="13" Margin="0,10,0,0" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

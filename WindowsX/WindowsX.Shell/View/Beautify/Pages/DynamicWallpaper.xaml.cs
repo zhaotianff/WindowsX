@@ -300,6 +300,16 @@ namespace WindowsX.Shell.Pages
             var decompressedBuffer = CompressHelper.Decompress(Properties.Resources.TV);
             this.img_TV.Source = ImageHelper.GetBitmapImageFromBuffer(decompressedBuffer);
         }
+
+        private async void btn_BrowseTvEmbededProgram_Click(object sender, RoutedEventArgs e)
+        {
+            AppsFolderDialog.AppsFolderDialog appsFolderDialog = new AppsFolderDialog.AppsFolderDialog();
+
+            if(await appsFolderDialog.ShowDialog() == true)
+            {
+                this.tbox_TvEmbededProgramPath.Text = appsFolderDialog.SelectedPath.FirstOrDefault().Path;
+            }
+        }
         #endregion
     }
 }

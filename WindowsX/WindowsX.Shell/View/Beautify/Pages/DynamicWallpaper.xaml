@@ -69,22 +69,34 @@
                 <controls:PanelSwitcher>
                     <Grid>
                         <Grid.RowDefinitions>
+                            <RowDefinition Height="50"/>
                             <RowDefinition/>
+                            <RowDefinition Height="60"/>
                             <RowDefinition Height="50"/>
                         </Grid.RowDefinitions>
 
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="3*"/>
-                                <ColumnDefinition Width="2*"/>
-                            </Grid.ColumnDefinitions>
+                        <TextBlock Text="客厅电视" Style="{StaticResource TextBlock.Title.Style}" HorizontalAlignment="Center">
+                            <TextBlock.ToolTip>自定义程序嵌入到电视里</TextBlock.ToolTip>
+                        </TextBlock>
+                        <Image x:Name="img_TV" Grid.Row="1"></Image>
 
-                            <Image x:Name="img_TV"></Image>
-                        </Grid>
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
 
-                        <Button Content="启用" Grid.Row="1" Style="{StaticResource ButtonStyle}" Width="98" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center"></Button>
+                        <Label Content="选择要嵌入的程序" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,20,0"></Label>
+                        <TextBox VerticalAlignment="Center" Height="28" Grid.Column="1" VerticalContentAlignment="Center" Name="tbox_TvEmbededProgramPath"></TextBox>
+                        <Button Content="浏览" Width="88" Height="28" Style="{StaticResource ButtonStyle}" Grid.Column="2" 
+                                VerticalAlignment="Center" HorizontalAlignment="Left" Margin="20,0,0,0" Name="btn_BrowseTvEmbededProgram"
+                                Click="btn_BrowseTvEmbededProgram_Click"/>
                     </Grid>
-                </controls:PanelSwitcher>
+
+                    <Button Content="启用" Grid.Row="3" Style="{StaticResource ButtonStyle}" Width="98" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center"></Button>
+                    </Grid>
+               </controls:PanelSwitcher>
             </Grid>
         </TabItem>
     </TabControl>
