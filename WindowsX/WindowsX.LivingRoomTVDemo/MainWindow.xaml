@@ -7,20 +7,50 @@
         mc:Ignorable="d"
         Title="一天的时光" Height="720" Width="1200"
         MinHeight="360" MinWidth="640"
-        Loaded="Window_Loaded" Closed="Window_Closed">
-    <Grid Background="Black" ClipToBounds="True">
-        <Image x:Name="PreviousImage" Stretch="Uniform" />
-        <Image x:Name="CurrentImage" Stretch="Uniform" />
-        <Border HorizontalAlignment="Left" VerticalAlignment="Top"
-                Margin="24" Padding="20,14" CornerRadius="12" Background="#99000000">
-            <StackPanel>
-                <TextBlock x:Name="TimeText" Text="--:--" Foreground="White"
-                           FontSize="36" FontWeight="SemiBold" />
-                <TextBlock x:Name="PeriodText" Foreground="White"
-                           FontSize="18" Margin="0,4,0,0" />
-                <TextBlock Text="本地时间 · 24 小时制" Foreground="#FFCCCCCC"
-                           FontSize="13" Margin="0,10,0,0" />
-            </StackPanel>
+        Loaded="Window_Loaded" Closed="Window_Closed"
+        PreviewKeyDown="Window_PreviewKeyDown" DpiChanged="Window_DpiChanged">
+    <Grid x:Name="SceneRoot" Background="Black" ClipToBounds="True"
+          SizeChanged="SceneRoot_SizeChanged">
+        <Border>
+            <Border.Background>
+                <ImageBrush x:Name="PreviousImage" Stretch="Uniform" />
+            </Border.Background>
         </Border>
+        <Border x:Name="CurrentLayer">
+            <Border.Background>
+                <ImageBrush x:Name="CurrentImage" Stretch="Uniform" />
+            </Border.Background>
+        </Border>
+        <Grid x:Name="OverlayHost">
+            <Border HorizontalAlignment="Left" VerticalAlignment="Top"
+                    Margin="24" Padding="20,14" CornerRadius="12" Background="#99000000">
+                <StackPanel>
+                    <TextBlock x:Name="TimeText" Text="--:--" Foreground="White"
+                               FontSize="36" FontWeight="SemiBold" />
+                    <TextBlock x:Name="PeriodText" Foreground="White"
+                               FontSize="18" Margin="0,4,0,0" />
+                    <TextBlock Text="本地时间 · 24 小时制" Foreground="#FFCCCCCC"
+                               FontSize="13" Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+            <Border VerticalAlignment="Bottom" HorizontalAlignment="Center"
+                    Margin="24" Padding="20,14" CornerRadius="12" Background="#CC000000">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="图片契合度" Foreground="White" VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <ComboBox x:Name="FitComboBox" Width="130" SelectedIndex="1"
+                              SelectionChanged="FitComboBox_SelectionChanged"
+                              AutomationProperties.Name="图片契合度">
+                        <ComboBoxItem Content="填充" />
+                        <ComboBoxItem Content="适应" />
+                        <ComboBoxItem Content="拉伸" />
+                        <ComboBoxItem Content="平铺" />
+                        <ComboBoxItem Content="居中" />
+                        <ComboBoxItem Content="跨区" />
+                    </ComboBox>
+                    <TextBlock Text="跨区时按 Esc 恢复窗口" Foreground="#FFCCCCCC"
+                               VerticalAlignment="Center" Margin="12,0,0,0" />
+                </StackPanel>
+            </Border>
+        </Grid>
     </Grid>
 </Window>

@@ -1,5 +1,9 @@
-﻿using System.IO;
+﻿using System.ComponentModel;
+using System.IO;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
@@ -10,6 +14,16 @@ namespace WpfApp4
     /// </summary>
     public partial class MainWindow : Window
     {
+        private enum WallpaperFit
+        {
+            Fill,
+            Fit,
+            Stretch,
+            Tile,
+            Center,
+            Span
+        }
+
         private static readonly (TimeSpan StartTime, string Name, string FileName, bool FadeToNext)[] Periods =
         [
             (new(0, 0, 0), "凌晨", "8_晴天凌晨.jpg", true),
@@ -29,9 +43,13 @@ namespace WpfApp4
             Interval = TimeSpan.FromSeconds(1)
         };
         private int _currentPeriod = -1;
+        private readonly WindowSpanController _spanController;
+        private WallpaperFit _fit = WallpaperFit.Fit;
+        private WallpaperFit _fitBeforeSpan = WallpaperFit.Fit;
 
         public MainWindow()
         {
+            _spanController = new WindowSpanController(this);
             InitializeComponent();
             _timer.Tick += Timer_Tick;
         }
@@ -93,16 +111,17 @@ namespace WpfApp4
             int nextPeriodIndex = (periodIndex + 1) % Periods.Length;
             if (periodIndex != _currentPeriod)
             {
-                PreviousImage.Source = _images[periodIndex];
-                CurrentImage.Source = _images[nextPeriodIndex];
+                PreviousImage.ImageSource = _images[periodIndex];
+                CurrentImage.ImageSource = _images[nextPeriodIndex];
                 PeriodText.Text = Periods[periodIndex].Name;
                 _currentPeriod = periodIndex;
+                ApplyFit();
             }
 
             // 开灯和午夜关灯均直接切换，在切换时刻之前保持当前图片。
             if (!Periods[periodIndex].FadeToNext)
             {
-                CurrentImage.Opacity = 0;
+                CurrentLayer.Opacity = 0;
                 return;
             }
 
@@ -118,7 +137,122 @@ namespace WpfApp4
                 / (endTime - startTime).TotalSeconds, 0, 1);
 
             // 底层保持不透明，上层持续混合；缓入缓出让时段交界处也保持平滑。
-            CurrentImage.Opacity = progress * progress * (3 - 2 * progress);
+            CurrentLayer.Opacity = progress * progress * (3 - 2 * progress);
+        }
+
+        private void FitComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (!IsLoaded || FitComboBox.SelectedIndex < 0)
+            {
+                return;
+            }
+
+            WallpaperFit previousFit = _fit;
+            _fit = (WallpaperFit)FitComboBox.SelectedIndex;
+            try
+            {
+                if (_fit == WallpaperFit.Span)
+                {
+                    if (!_spanController.IsActive)
+                    {
+                        _fitBeforeSpan = previousFit;
+                        _spanController.Enter();
+                    }
+                }
+                else
+                {
+                    _spanController.Exit();
+                }
+            }
+            catch (Win32Exception ex)
+            {
+                _fit = previousFit;
+                FitComboBox.SelectedIndex = (int)previousFit;
+                MessageBox.Show(this, $"无法进入跨区模式。\n{ex.Message}",
+                    "跨区失败", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+
+            ApplyFit();
+        }
+
+        private void ApplyFit()
+        {
+            if (!IsLoaded)
+            {
+                return;
+            }
+
+            ConfigureBrush(PreviousImage);
+            ConfigureBrush(CurrentImage);
+
+            if (_spanController.IsActive)
+            {
+                Rect bounds = _spanController.GetPrimaryScreenBounds();
+                OverlayHost.HorizontalAlignment = HorizontalAlignment.Left;
+                OverlayHost.VerticalAlignment = VerticalAlignment.Top;
+                OverlayHost.Margin = new Thickness(bounds.Left, bounds.Top, 0, 0);
+                OverlayHost.Width = bounds.Width;
+                OverlayHost.Height = bounds.Height;
+            }
+            else
+            {
+                OverlayHost.Width = double.NaN;
+                OverlayHost.Height = double.NaN;
+                OverlayHost.Margin = new Thickness(0);
+                OverlayHost.HorizontalAlignment = HorizontalAlignment.Stretch;
+                OverlayHost.VerticalAlignment = VerticalAlignment.Stretch;
+            }
+        }
+
+        private void ConfigureBrush(ImageBrush brush)
+        {
+            if (brush.ImageSource is not BitmapSource image)
+            {
+                return;
+            }
+
+            brush.TileMode = TileMode.None;
+            brush.ViewportUnits = BrushMappingMode.RelativeToBoundingBox;
+            brush.Viewport = new Rect(0, 0, 1, 1);
+            brush.Stretch = _fit switch
+            {
+                WallpaperFit.Fill or WallpaperFit.Span => Stretch.UniformToFill,
+                WallpaperFit.Fit => Stretch.Uniform,
+                _ => Stretch.Fill
+            };
+
+            if (_fit is WallpaperFit.Tile or WallpaperFit.Center)
+            {
+                DpiScale dpi = VisualTreeHelper.GetDpi(SceneRoot);
+                double width = image.PixelWidth / dpi.DpiScaleX;
+                double height = image.PixelHeight / dpi.DpiScaleY;
+                brush.ViewportUnits = BrushMappingMode.Absolute;
+                brush.Viewport = _fit == WallpaperFit.Tile
+                    ? new Rect(0, 0, width, height)
+                    : new Rect((SceneRoot.ActualWidth - width) / 2,
+                        (SceneRoot.ActualHeight - height) / 2, width, height);
+                brush.TileMode = _fit == WallpaperFit.Tile ? TileMode.Tile : TileMode.None;
+            }
+        }
+
+        private void SceneRoot_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            ApplyFit();
+        }
+
+        private void Window_DpiChanged(object sender, DpiChangedEventArgs e)
+        {
+            Dispatcher.BeginInvoke(new Action(ApplyFit));
+        }
+
+        private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape && _spanController.IsActive)
+            {
+                FitComboBox.IsDropDownOpen = false;
+                FitComboBox.SelectedIndex = (int)_fitBeforeSpan;
+                e.Handled = true;
+            }
         }
 
         private void Window_Closed(object? sender, EventArgs e)
