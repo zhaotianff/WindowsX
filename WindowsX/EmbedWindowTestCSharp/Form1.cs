@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -15,20 +16,11 @@ namespace EmbedWindowTestCSharp
         private IntPtr workerW, progman, shellDLL_DefView, original_WorkerW;
         private bool isRaisedDesktopWithLayeredShellView;
 
+        private Process process;
+
         public Form1()
         {
             InitializeComponent();
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            InitializeEmbedHwndLayer();
-
-            var process = System.Diagnostics.Process.Start("WindowsFormsApp1.exe");
-
-            System.Threading.Thread.Sleep(1000);
-
-            EmbedWindow(process.MainWindowHandle);
         }
 
         private void InitializeEmbedHwndLayer()
@@ -143,6 +135,24 @@ namespace EmbedWindowTestCSharp
             }
 
             return true;
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            process?.CloseMainWindow();
+            System.Threading.Thread.Sleep(500);
+            RefreshDesktop();
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            InitializeEmbedHwndLayer();
+
+            var parameters =  "\"\" " + "\"" + Environment.CurrentDirectory + "\\res\\dynamic wallpaper\\default\\default.mp4\"";
+            var dynamicDesktopProgram = Environment.CurrentDirectory + "\\WindowsX.DynamicDesktop.exe";
+            process = System.Diagnostics.Process.Start(dynamicDesktopProgram, parameters);
+            System.Threading.Thread.Sleep(1000);
+            EmbedWindow(process.MainWindowHandle);
         }
 
         private void EnsureWorkerWZOrder()
