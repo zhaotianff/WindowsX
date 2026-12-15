@@ -161,12 +161,16 @@ int main()
     if (FAILED(hr))
         return 0;
 
-    const TCHAR* szArgTemplate = TEXT("\"WindowsX.DynamicDesktop.exe\" \"\" \"%s\"");
+    const TCHAR* szArgTemplate = TEXT("\"WindowsX.LivingRoomTVDemo.exe\"");
     TCHAR szArguments[1024]{}; 
 
     StringCchPrintf(szArguments, _countof(szArguments), szArgTemplate, szPath);
-    CreateProcess(NULL, szArguments, NULL, NULL, FALSE, 0, NULL, NULL, &sif, &psi);
 
+    LPTSTR szTemp = _tcsdup(L"WindowsX.LivingRoomTVDemo.exe");
+
+    CreateProcess(NULL, szTemp, NULL, NULL, FALSE, 0, NULL, NULL, &sif, &psi);
+
+    free(szTemp);
 
     if (psi.hProcess)
         CloseHandle(psi.hProcess);
@@ -174,16 +178,16 @@ int main()
     if (psi.hThread)
         CloseHandle(psi.hThread);
 
-    EmbedWindowToDesktop(L"MainWindow");
+    EmbedWindowToDesktop(L"一天的时光");
 
-    HWND hMainWindow = FindWindow(NULL, L"MainWindow");
+    /*HWND hMainWindow = FindWindow(NULL, L"一天的时光");
 
     if (hMainWindow)
     {
         EmbedWindowToDesktop(hMainWindow);
-    }
+    }*/
 
-    Sleep(10000);
+    Sleep(30000);
 
     DetachFromDesktop();
 }
