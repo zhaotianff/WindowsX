@@ -10,8 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="*.jpg" />
-    <Resource Include="*.jpg" />
+    <None Remove="imgs\**\*.jpg" />
+    <Resource Include="imgs\**\*.jpg" />
   </ItemGroup>
-
 </Project>

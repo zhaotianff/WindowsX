@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
 
-namespace WpfApp4
+namespace WindowsX.LivingRoomTVDemo.Services
 {
     internal sealed class WindowSpanController
     {
@@ -13,6 +13,16 @@ namespace WpfApp4
         private WindowStyle _windowStyle;
         private ResizeMode _resizeMode;
         private bool _topmost;
+
+
+        [DllImport("user32.dll")]
+        private static extern int GetSystemMetrics(int index);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool SetWindowPos(IntPtr window, IntPtr insertAfter,
+            int x, int y, int width, int height, uint flags);
+
 
         public WindowSpanController(Window window)
         {
@@ -92,13 +102,5 @@ namespace WpfApp4
                 GetSystemMetrics(smCxScreen), GetSystemMetrics(smCyScreen)));
             return new Rect(topLeft, bottomRight);
         }
-
-        [DllImport("user32.dll")]
-        private static extern int GetSystemMetrics(int index);
-
-        [DllImport("user32.dll", SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        private static extern bool SetWindowPos(IntPtr window, IntPtr insertAfter,
-            int x, int y, int width, int height, uint flags);
     }
 }

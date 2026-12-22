@@ -1,43 +1,46 @@
 ﻿using System.ComponentModel;
 using System.IO;
+using System.Net.Http;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using WindowsX.LivingRoomTVDemo.Services;
+using WindowsX.LivingRoomTVDemo.Model;
 
-namespace WpfApp4
+namespace WindowsX.LivingRoomTVDemo
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
     public partial class MainWindow : Window
     {
-        private enum WallpaperFit
-        {
-            Fill,
-            Fit,
-            Stretch,
-            Tile,
-            Center,
-            Span
-        }
+        private const double WeatherTransitionSeconds = 2;
 
         private static readonly (TimeSpan StartTime, string Name, string FileName, bool FadeToNext)[] Periods =
         [
-            (new(0, 0, 0), "凌晨", "8_晴天凌晨.jpg", true),
-            (new(6, 0, 0), "清晨", "8_晴天凌晨.jpg", true),
-            (new(7, 0, 0), "早上", "1_晴天早上.jpg", true),
-            (new(9, 0, 0), "上午", "2_晴天上午.jpg", true),
-            (new(11, 0, 0), "中午", "3_晴天中午.jpg", true),
-            (new(14, 0, 0), "下午", "4_晴天下午.jpg", true),
-            (new(17, 0, 0), "傍晚", "5_晴天傍晚.jpg", true),
-            (new(19, 0, 0), "晚上 · 未开灯", "6_晴天晚上_不开灯.jpg", false),
-            (new(19, 0, 10), "晚上 · 已开灯", "7_晴天晚上_开灯.jpg", false)
+            (new(0, 0, 0), "凌晨", "8_凌晨.jpg", true),
+            (new(6, 0, 0), "清晨", "8_凌晨.jpg", true),
+            (new(7, 0, 0), "早上", "1_早上.jpg", true),
+            (new(9, 0, 0), "上午", "2_上午.jpg", true),
+            (new(11, 0, 0), "中午", "3_中午.jpg", true),
+            (new(14, 0, 0), "下午", "4_下午.jpg", true),
+            (new(17, 0, 0), "傍晚", "5_傍晚.jpg", true),
+            (new(19, 0, 0), "晚上 · 未开灯", "6_晚上_不开灯.jpg", false),
+            (new(19, 0, 10), "晚上 · 已开灯", "7_晚上_开灯.jpg", false)
         ];
 
-        private readonly BitmapImage[] _images = new BitmapImage[Periods.Length];
+        private BitmapImage[] _images = new BitmapImage[Periods.Length];
+        private BitmapImage[]? _transitionImages;
+        private readonly WeatherService _weatherService = new();
+        private readonly CancellationTokenSource _closing = new();
+        private WeatherKind _weatherKind = WeatherKind.Sunny;
+        private bool _weatherRequested;
+        private bool _isClosed;
         private readonly DispatcherTimer _timer = new()
         {
             Interval = TimeSpan.FromSeconds(1)
@@ -54,26 +57,16 @@ namespace WpfApp4
             _timer.Tick += Timer_Tick;
         }
 
-        private void Window_Loaded(object sender, RoutedEventArgs e)
+        private async void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_timer.IsEnabled)
+            if (_timer.IsEnabled || _isClosed)
             {
                 return;
             }
 
             try
             {
-                for (int i = 0; i < Periods.Length; i++)
-                {
-                    var image = new BitmapImage();
-                    image.BeginInit();
-                    image.CacheOption = BitmapCacheOption.OnLoad;
-                    image.UriSource = new Uri(
-                        $"pack://application:,,,/{Uri.EscapeDataString(Periods[i].FileName)}", UriKind.Absolute);
-                    image.EndInit();
-                    image.Freeze();
-                    _images[i] = image;
-                }
+                _images = LoadImages(_weatherKind, _closing.Token);
             }
             catch (Exception ex) when (ex is IOException or NotSupportedException or FileFormatException)
             {
@@ -85,6 +78,115 @@ namespace WpfApp4
 
             UpdateScene();
             _timer.Start();
+            await LoadStartupWeatherAsync();
+        }
+
+        private static BitmapImage[] LoadImages(WeatherKind kind, CancellationToken cancellationToken)
+        {
+            string folder = kind.ToString().ToLowerInvariant();
+            var images = new BitmapImage[Periods.Length];
+            var loaded = new Dictionary<string, BitmapImage>();
+            for (int i = 0; i < Periods.Length; i++)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                string fileName = Periods[i].FileName;
+
+                if (!loaded.TryGetValue(fileName, out BitmapImage? image))
+                {
+                    image = new BitmapImage();
+                    image.BeginInit();
+                    image.CacheOption = BitmapCacheOption.OnLoad;
+                    image.UriSource = new Uri(
+                        $"pack://application:,,,/imgs/{folder}/{Uri.EscapeDataString(fileName)}", UriKind.Absolute);
+                    image.EndInit();
+                    image.Freeze();
+                    loaded.Add(fileName, image);
+                }
+
+                images[i] = image;
+            }
+
+            return images;
+        }
+
+        private async Task LoadStartupWeatherAsync()
+        {
+            if (_weatherRequested || _isClosed)
+            {
+                return;
+            }
+
+            _weatherRequested = true;
+            WeatherStatusText.Text = "正在定位并获取天气…";
+            WeatherStatusText.ToolTip = null;
+            CancellationToken cancellationToken = _closing.Token;
+            try
+            {
+                WeatherReport report = await _weatherService.GetCurrentAsync(cancellationToken);
+                cancellationToken.ThrowIfCancellationRequested();
+                if (report.Kind != _weatherKind)
+                {
+                    BitmapImage[] images = await Task.Run(() => LoadImages(report.Kind, cancellationToken), cancellationToken);
+                    cancellationToken.ThrowIfCancellationRequested();
+                    _images = images;
+                    _weatherKind = report.Kind;
+                    _currentPeriod = -1;
+                    UpdateScene();
+                    SwitchWeatherImages(images, report.Kind);
+                }
+
+                LocationText.Text = report.Location;
+                WeatherText.Text = $"{report.Description} · {report.Temperature:0.#} °C";
+                WeatherStatusText.Text = $"获取于 {DateTime.Now:HH:mm} · 仅启动时获取";
+            }
+            catch (OperationCanceledException) when (_isClosed)
+            {
+            }
+            catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException
+                or IOException or JsonException or NotSupportedException or FileFormatException)
+            {
+                if (!_isClosed)
+                {
+                    LocationText.Text = "暂未获取位置及天气";
+                    string reason = ex is OperationCanceledException ? "请求超时" : "获取失败";
+                    WeatherStatusText.Text = $"{reason}，使用晴天场景；重启软件可重新获取";
+                    WeatherStatusText.ToolTip = ex.Message;
+                }
+            }
+        }
+
+        private void SwitchWeatherImages(BitmapImage[] images, WeatherKind kind)
+        {
+            FinishWeatherTransition();
+            _transitionImages = _images;
+            _images = images;
+            _weatherKind = kind;
+            _currentPeriod = -1;
+            WeatherTransitionLayer.Visibility = Visibility.Visible;
+            SceneLayer.Opacity = 0;
+            UpdateScene();
+
+            var animation = new DoubleAnimation(0, 1, TimeSpan.FromSeconds(WeatherTransitionSeconds))
+            {
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut }
+            };
+            animation.Completed += WeatherTransition_Completed;
+            SceneLayer.BeginAnimation(OpacityProperty, animation);
+        }
+
+        private void WeatherTransition_Completed(object? sender, EventArgs e)
+        {
+            FinishWeatherTransition();
+        }
+
+        private void FinishWeatherTransition()
+        {
+            SceneLayer.Opacity = 1;
+            SceneLayer.BeginAnimation(OpacityProperty, null);
+            WeatherTransitionLayer.Visibility = Visibility.Collapsed;
+            WeatherPreviousImage.ImageSource = null;
+            WeatherCurrentImage.ImageSource = null;
+            _transitionImages = null;
         }
 
         private void Timer_Tick(object? sender, EventArgs e)
@@ -113,6 +215,12 @@ namespace WpfApp4
             {
                 PreviousImage.ImageSource = _images[periodIndex];
                 CurrentImage.ImageSource = _images[nextPeriodIndex];
+                if (_transitionImages != null)
+                {
+                    WeatherPreviousImage.ImageSource = _transitionImages[periodIndex];
+                    WeatherCurrentImage.ImageSource = _transitionImages[nextPeriodIndex];
+                }
+
                 PeriodText.Text = Periods[periodIndex].Name;
                 _currentPeriod = periodIndex;
                 ApplyFit();
@@ -122,6 +230,7 @@ namespace WpfApp4
             if (!Periods[periodIndex].FadeToNext)
             {
                 CurrentLayer.Opacity = 0;
+                WeatherCurrentLayer.Opacity = 0;
                 return;
             }
 
@@ -138,6 +247,7 @@ namespace WpfApp4
 
             // 底层保持不透明，上层持续混合；缓入缓出让时段交界处也保持平滑。
             CurrentLayer.Opacity = progress * progress * (3 - 2 * progress);
+            WeatherCurrentLayer.Opacity = CurrentLayer.Opacity;
         }
 
         private void FitComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -184,6 +294,8 @@ namespace WpfApp4
 
             ConfigureBrush(PreviousImage);
             ConfigureBrush(CurrentImage);
+            ConfigureBrush(WeatherPreviousImage);
+            ConfigureBrush(WeatherCurrentImage);
 
             if (_spanController.IsActive)
             {
@@ -257,8 +369,12 @@ namespace WpfApp4
 
         private void Window_Closed(object? sender, EventArgs e)
         {
+            _isClosed = true;
             _timer.Stop();
             _timer.Tick -= Timer_Tick;
+            FinishWeatherTransition();
+            _closing.Cancel();
+            _closing.Dispose();
         }
     }
 }
